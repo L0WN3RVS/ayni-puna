@@ -1,0 +1,23 @@
+# Ayni Puna · configuración de Streamlit (se lee al correr `streamlit run app/app.py` desde la raíz)
+
+[theme]
+base = "light"
+primaryColor = "#1b64be"            # azul de "Nuestra IA"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f2f5f9"
+textColor = "#16202c"
+font = "sans serif"
+
+[server]
+headless = true                     # no abre el navegador ni pide correo: abre http://localhost:8501
+fileWatcherType = "none"            # sin recargas automáticas durante la demo
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"             # menú limpio para la demo
+
+[runner]
+magicEnabled = false
