@@ -1,0 +1,25 @@
+# Datos de la competencia, pesos y descargas (no van a git)
+data/
+pesos_v3/
+pesos_v5/
+codigo_v3/
+codigo_v5/
+plantilla/
+cache/
+models/*.pt
+models/*.npz
+models/*.npy
+*.zip
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Claves y entorno (nunca al repo)
+.env
+kaggle.json
+access_token
