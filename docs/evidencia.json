@@ -1,0 +1,116 @@
+{
+  "periodo": "16 jun 2024 – 30 jun 2024 (fuera de muestra)",
+  "n_noches": 12,
+  "n_horas": 336,
+  "criterio": "hiela si la mínima de la noche (6 pm a 7 am) baja de 0 °C",
+  "franjas": [
+    {
+      "franja": "2,500–3,500 m",
+      "n_celdas": 570,
+      "n_casos": 6840,
+      "acierto_gfs": 0.961,
+      "acierto_ia": 0.9999,
+      "noches_con_helada_real": 0.0001,
+      "error_minima_gfs_c": 2.55,
+      "error_minima_ia_c": 0.63
+    },
+    {
+      "franja": "3,500–4,000 m",
+      "n_celdas": 436,
+      "n_casos": 5232,
+      "acierto_gfs": 0.8832,
+      "acierto_ia": 0.9891,
+      "noches_con_helada_real": 0.0057,
+      "error_minima_gfs_c": 2.55,
+      "error_minima_ia_c": 0.72
+    },
+    {
+      "franja": "4,000–4,500 m",
+      "n_celdas": 669,
+      "n_casos": 8028,
+      "acierto_gfs": 0.7247,
+      "acierto_ia": 0.8761,
+      "noches_con_helada_real": 0.1837,
+      "error_minima_gfs_c": 2.55,
+      "error_minima_ia_c": 0.7
+    },
+    {
+      "franja": "≥ 4,500 m",
+      "n_celdas": 334,
+      "n_casos": 4008,
+      "acierto_gfs": 0.5075,
+      "acierto_ia": 0.8206,
+      "noches_con_helada_real": 0.6884,
+      "error_minima_gfs_c": 3.06,
+      "error_minima_ia_c": 0.72
+    }
+  ],
+  "referencia_usuario": {
+    "Score Kaggle en estas 2 semanas": "GFS crudo -0.164 → nuestra IA 0.473",
+    "Error de temperatura (RMSE)": "3.76 °C → 0.86 °C (77 % menos)",
+    "Error de la mínima de la noche en la puna (≥ 3,800 m)": "2.7 °C → 0.7 °C",
+    "Heladas no avisadas en la puna": "2626 → 1101 (de 4260 celda-noches con helada real)",
+    "Motor completo en el test oculto de Kaggle": "score público 0.51212",
+    "Cómo se midió": "U-Nets entrenadas sin esas 2 semanas (pliegue A del notebook v5); juez: WRF real de la competencia"
+  },
+  "errores_por_variable": {
+    "GFS crudo": {
+      "score": -0.16402586404784936,
+      "rmse": {
+        "RH": 15.44255683977411,
+        "T": 3.760073233048265,
+        "U": 2.5540383202778196,
+        "V": 2.6567506172325817
+      },
+      "mae_T": 2.9331705570220947
+    },
+    "GFS + corrección horaria simple": {
+      "score": 0.29867729611697835,
+      "rmse": {
+        "RH": 12.104436548378121,
+        "T": 1.3405434486264822,
+        "U": 2.067505661644611,
+        "V": 1.8928833210229075
+      },
+      "mae_T": 0.9637055993080139
+    },
+    "Nuestra IA (U-Nets)": {
+      "score": 0.47298250324742885,
+      "rmse": {
+        "RH": 8.764484592290573,
+        "T": 0.8585752280043009,
+        "U": 1.628793262457921,
+        "V": 1.5415447807105194
+      },
+      "mae_T": 0.6408265233039856
+    }
+  },
+  "puna_3800m": {
+    "contingencia": {
+      "GFS crudo": {
+        "acierto": 0.6854430379746835,
+        "deteccion": 0.3835680751173709,
+        "falsa_alarma": 0.5305946567078426,
+        "heladas_reales": 4260,
+        "heladas_no_avisadas": 2626,
+        "avisos_de_mas": 1847,
+        "casos": 14220
+      },
+      "Nuestra IA": {
+        "acierto": 0.8769338959212377,
+        "deteccion": 0.7415492957746479,
+        "falsa_alarma": 0.17043067226890757,
+        "heladas_reales": 4260,
+        "heladas_no_avisadas": 1101,
+        "avisos_de_mas": 649,
+        "casos": 14220
+      }
+    },
+    "error_minima_c": {
+      "GFS crudo": 2.7035071849823,
+      "Nuestra IA": 0.7123447060585022
+    }
+  },
+  "generado": "09/12/2026 03:25 UTC",
+  "fuente": "scripts/evidencia.py"
+}
